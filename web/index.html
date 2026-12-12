@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bug Hunter Agents — hunt demo</title>
+<meta name="description" content="In-browser simulation of boundary, mutation and stateful bug hunters swarming seeded toy targets.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%23142e22'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='7'%20fill='none'%20stroke='%23c6ee63'%20stroke-width='3'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='2.5'%20fill='%23c6ee63'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="hunt.css">
+</head>
+<body>
+<div id="loading" class="loading" role="status" aria-live="polite">
+  <div class="loading-card">
+    <div class="spinner" aria-hidden="true"></div>
+    <p><strong>Loading hunt…</strong></p>
+    <p class="muted">Seeding toy targets and waking the hunters.</p>
+  </div>
+</div>
+
+<header class="topbar">
+  <div>
+    <p class="eyebrow">GeltraxGT · crazy concepts</p>
+    <h1>Bug Hunter Agents</h1>
+    <p class="lede">Three fuzzing strategies swarm seeded modules. Novel crashes earn bounties; duplicates pay less. Every finding is shrunk to a minimal case.</p>
+  </div>
+  <div class="scoreboard" aria-label="Hunt totals">
+    <div><span id="stat-found">0 / 8</span><small>signatures found</small></div>
+    <div><span id="stat-exec">0</span><small>executions</small></div>
+    <div><span id="stat-bounty">0</span><small>credits paid</small></div>
+    <div><span id="stat-tick">0</span><small>ticks</small></div>
+  </div>
+</header>
+
+<p class="honest" role="note">
+  <strong>Honest label:</strong> in-browser simulation, seeded bugs, toy targets.
+  No real code is executed on this page — it mirrors the repo's Python hunters
+  (boundary / mutation / stateful) at toy scale. The real hunt runs in Python.
+</p>
+
+<section class="controls" aria-label="Hunt controls">
+  <button id="btn-play" type="button" aria-pressed="false">▶ Play hunt</button>
+  <button id="btn-step" type="button">Step once</button>
+  <button id="btn-reset" type="button">Reset</button>
+  <label>Seed
+    <input id="seed" type="number" value="42" min="0" max="999999" step="1" inputmode="numeric">
+  </label>
+  <label>Speed
+    <select id="speed">
+      <option value="0.5">0.5×</option>
+      <option value="1" selected>1×</option>
+      <option value="2">2×</option>
+      <option value="4">4×</option>
+    </select>
+  </label>
+  <p id="status" class="status" role="status" aria-live="polite">Ready. Press Play hunt, or Step once to advance one tick.</p>
+</section>
+
+<main class="layout">
+  <section class="panel arena-panel" aria-labelledby="arena-h">
+    <div class="panel-head">
+      <h2 id="arena-h">Code grid</h2>
+      <ul class="legend" aria-label="Hunter legend">
+        <li><span class="badge hunter-boundary" aria-hidden="true">B</span> Boundary — edge values</li>
+        <li><span class="badge hunter-mutation" aria-hidden="true">M</span> Mutation — corpus flips</li>
+        <li><span class="badge hunter-stateful" aria-hidden="true">S</span> Stateful — op sequences</li>
+      </ul>
+    </div>
+    <div id="grid" class="grid" role="img" aria-label="Grid of toy code cells. Hunters B, M and S move across it; found bugs are marked BUG in words."></div>
+    <p class="muted small">Cells are toy code regions across five targets: interval merge, CSV parsing, LRU cache, date arithmetic, run-length codec. A cell marked <strong>BUG</strong> is a confirmed seeded signature, verified against its oracle in the simulation.</p>
+
+    <div class="shrink" aria-labelledby="shrink-h">
+      <h3 id="shrink-h">Minimisation</h3>
+      <p id="shrink-status" class="muted">No finding yet — when a hunter scores, its input shrinks here to the minimal failing case.</p>
+      <div class="shrink-track">
+        <code id="shrink-input" class="shrink-input">—</code>
+      </div>
+      <p class="small"><span id="shrink-stage">Stage: idle</span> · <span id="shrink-size">size: —</span></p>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="panel" aria-labelledby="board-h">
+      <h2 id="board-h">Bounty leaderboard</h2>
+      <table class="board">
+        <thead><tr><th scope="col">Hunter</th><th scope="col">Finds</th><th scope="col">Unique</th><th scope="col">Credits</th></tr></thead>
+        <tbody id="board-body"></tbody>
+      </table>
+      <p class="muted small">Novelty pays: first sighting of a signature earns full bounty; a duplicate earns a decayed bounty.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="findings-h">
+      <h2 id="findings-h">Findings</h2>
+      <ol id="findings" class="findings" aria-live="polite"></ol>
+      <p id="findings-empty" class="muted">Nothing found yet. The swarm is still probing.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="how-h">
+      <h2 id="how-h">How to read this</h2>
+      <ul class="how">
+        <li><strong>Boundary</strong> tries empty, zero, max and off-by-one inputs first.</li>
+        <li><strong>Mutation</strong> flips bytes and fields in a seed corpus.</li>
+        <li><strong>Stateful</strong> plays operation sequences (put / get / evict) against the cache.</li>
+        <li>Same seed → same hunt. Change the seed and Reset to replay a different swarm.</li>
+      </ul>
+    </section>
+  </aside>
+</main>
+
+<footer class="footer">
+  <p>Bug Hunter Agents · MIT · Seeded bugs and toy targets by design — a research example of strategy diversity, minimisation and novelty economics, not a production fuzzer.</p>
+</footer>
+
+<script src="hunt.js"></script>
+</body>
+</html>
