@@ -1,0 +1,701 @@
+{
+  "benchmark": "bug-hunter-agents",
+  "honesty": "Seeded bugs, toy targets. Numbers measure hunter strategy behaviour on planted bugs at a fixed per-hunter execution budget; the swarm spends up to 3x a single hunter's executions. See SPEC.md.",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "budget_per_hunter_per_target": 500,
+  "targets": [
+    "interval-merge",
+    "csv-line",
+    "lru-cache",
+    "date-arithmetic",
+    "rle-codec"
+  ],
+  "configurations": {
+    "boundary": {
+      "runs": 5,
+      "mean_unique_found": 10.0,
+      "mean_known": 10.0,
+      "mean_coverage": 1.0,
+      "mean_findings": 10.0,
+      "mean_total_executions": 2500.0,
+      "mean_executions_to_first_find": 3.7,
+      "executions_to_first_find_by_signature": {
+        "century-leap": 2.0,
+        "empty-field-dropped": 3.0,
+        "escaped-quote": 6.0,
+        "get-no-promote": 2.0,
+        "long-run-truncated": 5.0,
+        "nested-shrinks-end": 5.0,
+        "put-update-stale": 3.0,
+        "touching-not-merged": 4.0,
+        "trailing-singleton-dropped": 3.0,
+        "year-rollover": 4.0
+      },
+      "false_positives": 0,
+      "mean_wall_time_s": 0.11837504159999526,
+      "total_wall_time_s": 0.5918752079999763,
+      "per_seed": [
+        {
+          "seed": 1,
+          "unique_found": 10,
+          "known": 10,
+          "coverage": 1.0,
+          "findings": 10,
+          "total_executions": 2500,
+          "executions_to_first_find": {
+            "century-leap": 2,
+            "empty-field-dropped": 3,
+            "escaped-quote": 6,
+            "get-no-promote": 2,
+            "long-run-truncated": 5,
+            "nested-shrinks-end": 5,
+            "put-update-stale": 3,
+            "touching-not-merged": 4,
+            "trailing-singleton-dropped": 3,
+            "year-rollover": 4
+          },
+          "false_positives": 0,
+          "wall_time_s": 0.15759803499997815
+        },
+        {
+          "seed": 2,
+          "unique_found": 10,
+          "known": 10,
+          "coverage": 1.0,
+          "findings": 10,
+          "total_executions": 2500,
+          "executions_to_first_find": {
+            "century-leap": 2,
+            "empty-field-dropped": 3,
+            "escaped-quote": 6,
+            "get-no-promote": 2,
+            "long-run-truncated": 5,
+            "nested-shrinks-end": 5,
+            "put-update-stale": 3,
+            "touching-not-merged": 4,
+            "trailing-singleton-dropped": 3,
+            "year-rollover": 4
+          },
+          "false_positives": 0,
+          "wall_time_s": 0.09894870299996228
+        },
+        {
+          "seed": 3,
+          "unique_found": 10,
+          "known": 10,
+          "coverage": 1.0,
+          "findings": 10,
+          "total_executions": 2500,
+          "executions_to_first_find": {
+            "century-leap": 2,
+            "empty-field-dropped": 3,
+            "escaped-quote": 6,
+            "get-no-promote": 2,
+            "long-run-truncated": 5,
+            "nested-shrinks-end": 5,
+            "put-update-stale": 3,
+            "touching-not-merged": 4,
+            "trailing-singleton-dropped": 3,
+            "year-rollover": 4
+          },
+          "false_positives": 0,
+          "wall_time_s": 0.09691249799999468
+        },
+        {
+          "seed": 4,
+          "unique_found": 10,
+          "known": 10,
+          "coverage": 1.0,
+          "findings": 10,
+          "total_executions": 2500,
+          "executions_to_first_find": {
+            "century-leap": 2,
+            "empty-field-dropped": 3,
+            "escaped-quote": 6,
+            "get-no-promote": 2,
+            "long-run-truncated": 5,
+            "nested-shrinks-end": 5,
+            "put-update-stale": 3,
+            "touching-not-merged": 4,
+            "trailing-singleton-dropped": 3,
+            "year-rollover": 4
+          },
+          "false_positives": 0,
+          "wall_time_s": 0.10871933800001443
+        },
+        {
+          "seed": 5,
+          "unique_found": 10,
+          "known": 10,
+          "coverage": 1.0,
+          "findings": 10,
+          "total_executions": 2500,
+          "executions_to_first_find": {
+            "century-leap": 2,
+            "empty-field-dropped": 3,
+            "escaped-quote": 6,
+            "get-no-promote": 2,
+            "long-run-truncated": 5,
+            "nested-shrinks-end": 5,
+            "put-update-stale": 3,
+            "touching-not-merged": 4,
+            "trailing-singleton-dropped": 3,
+            "year-rollover": 4
+          },
+          "false_positives": 0,
+          "wall_time_s": 0.12969663400002673
+        }
+      ]
+    },
+    "mutation": {
+      "runs": 5,
+      "mean_unique_found": 10.0,
+      "mean_known": 10.0,
+      "mean_coverage": 1.0,
+      "mean_findings": 10.0,
+      "mean_total_executions": 2500.0,
+      "mean_executions_to_first_find": 12.6,
+      "executions_to_first_find_by_signature": {
+        "century-leap": 45.4,
+        "empty-field-dropped": 2.8,
+        "escaped-quote": 1.4,
+        "get-no-promote": 45.8,
+        "long-run-truncated": 5.2,
+        "nested-shrinks-end": 5.0,
+        "put-update-stale": 10.6,
+        "touching-not-merged": 1.6,
+        "trailing-singleton-dropped": 3.8,
+        "year-rollover": 4.4
+      },
+      "false_positives": 0,
+      "mean_wall_time_s": 0.20178206140000157,
+      "total_wall_time_s": 1.0089103070000078,
+      "per_seed": [
+        {
+          "seed": 1,
+          "unique_found": 10,
+          "known": 10,
+          "coverage": 1.0,
+          "findings": 10,
+          "total_executions": 2500,
+          "executions_to_first_find": {
+            "century-leap": 24,
+            "empty-field-dropped": 4,
+            "escaped-quote": 1,
+            "get-no-promote": 3,
+            "long-run-truncated": 4,
+            "nested-shrinks-end": 10,
+            "put-update-stale": 4,
+            "touching-not-merged": 1,
+            "trailing-singleton-dropped": 1,
+            "year-rollover": 3
+          },
+          "false_positives": 0,
+          "wall_time_s": 0.17198037899999008
+        },
+        {
+          "seed": 2,
+          "unique_found": 10,
+          "known": 10,
+          "coverage": 1.0,
+          "findings": 10,
+          "total_executions": 2500,
+          "executions_to_first_find": {
+            "century-leap": 2,
+            "empty-field-dropped": 2,
+            "escaped-quote": 1,
+            "get-no-promote": 16,
+            "long-run-truncated": 9,
+            "nested-shrinks-end": 1,
+            "put-update-stale": 2,
+            "touching-not-merged": 3,
+            "trailing-singleton-dropped": 3,
+            "year-rollover": 4
+          },
+          "false_positives": 0,
+          "wall_time_s": 0.19021293800000194
+        },
+        {
+          "seed": 3,
+          "unique_found": 10,
+          "known": 10,
+          "coverage": 1.0,
+          "findings": 10,
+          "total_executions": 2500,
+          "executions_to_first_find": {
+            "century-leap": 20,
+            "empty-field-dropped": 2,
+            "escaped-quote": 3,
+            "get-no-promote": 3,
+            "long-run-truncated": 9,
+            "nested-shrinks-end": 5,
+            "put-update-stale": 25,
+            "touching-not-merged": 1,
+            "trailing-singleton-dropped": 3,
+            "year-rollover": 3
+          },
+          "false_positives": 0,
+          "wall_time_s": 0.32235693299998047
+        },
+        {
+          "seed": 4,
+          "unique_found": 10,
+          "known": 10,
+          "coverage": 1.0,
+          "findings": 10,
+          "total_executions": 2500,
+          "executions_to_first_find": {
+            "century-leap": 177,
+            "empty-field-dropped": 2,
+            "escaped-quote": 1,
+            "get-no-promote": 190,
+            "long-run-truncated": 1,
+            "nested-shrinks-end": 6,
+            "put-update-stale": 20,
+            "touching-not-merged": 1,
+            "trailing-singleton-dropped": 8,
+            "year-rollover": 3
+          },
+          "false_positives": 0,
+          "wall_time_s": 0.16291605300000356
+        },
+        {
+          "seed": 5,
+          "unique_found": 10,
+          "known": 10,
+          "coverage": 1.0,
+          "findings": 10,
+          "total_executions": 2500,
+          "executions_to_first_find": {
+            "century-leap": 4,
+            "empty-field-dropped": 4,
+            "escaped-quote": 1,
+            "get-no-promote": 17,
+            "long-run-truncated": 3,
+            "nested-shrinks-end": 3,
+            "put-update-stale": 2,
+            "touching-not-merged": 2,
+            "trailing-singleton-dropped": 4,
+            "year-rollover": 9
+          },
+          "false_positives": 0,
+          "wall_time_s": 0.16144400400003178
+        }
+      ]
+    },
+    "stateful": {
+      "runs": 5,
+      "mean_unique_found": 10.0,
+      "mean_known": 10.0,
+      "mean_coverage": 1.0,
+      "mean_findings": 10.0,
+      "mean_total_executions": 2500.0,
+      "mean_executions_to_first_find": 10.04,
+      "executions_to_first_find_by_signature": {
+        "century-leap": 9.2,
+        "empty-field-dropped": 8.4,
+        "escaped-quote": 3.2,
+        "get-no-promote": 35.4,
+        "long-run-truncated": 8.8,
+        "nested-shrinks-end": 6.2,
+        "put-update-stale": 13.6,
+        "touching-not-merged": 2.4,
+        "trailing-singleton-dropped": 7.0,
+        "year-rollover": 6.2
+      },
+      "false_positives": 0,
+      "mean_wall_time_s": 0.13903577060000316,
+      "total_wall_time_s": 0.6951788530000158,
+      "per_seed": [
+        {
+          "seed": 1,
+          "unique_found": 10,
+          "known": 10,
+          "coverage": 1.0,
+          "findings": 10,
+          "total_executions": 2500,
+          "executions_to_first_find": {
+            "century-leap": 5,
+            "empty-field-dropped": 9,
+            "escaped-quote": 1,
+            "get-no-promote": 38,
+            "long-run-truncated": 14,
+            "nested-shrinks-end": 4,
+            "put-update-stale": 1,
+            "touching-not-merged": 3,
+            "trailing-singleton-dropped": 2,
+            "year-rollover": 1
+          },
+          "false_positives": 0,
+          "wall_time_s": 0.19167598199999247
+        },
+        {
+          "seed": 2,
+          "unique_found": 10,
+          "known": 10,
+          "coverage": 1.0,
+          "findings": 10,
+          "total_executions": 2500,
+          "executions_to_first_find": {
+            "century-leap": 17,
+            "empty-field-dropped": 6,
+            "escaped-quote": 1,
+            "get-no-promote": 45,
+            "long-run-truncated": 1,
+            "nested-shrinks-end": 3,
+            "put-update-stale": 28,
+            "touching-not-merged": 1,
+            "trailing-singleton-dropped": 4,
+            "year-rollover": 13
+          },
+          "false_positives": 0,
+          "wall_time_s": 0.14097865700000511
+        },
+        {
+          "seed": 3,
+          "unique_found": 10,
+          "known": 10,
+          "coverage": 1.0,
+          "findings": 10,
+          "total_executions": 2500,
+          "executions_to_first_find": {
+            "century-leap": 12,
+            "empty-field-dropped": 2,
+            "escaped-quote": 8,
+            "get-no-promote": 49,
+            "long-run-truncated": 10,
+            "nested-shrinks-end": 4,
+            "put-update-stale": 12,
+            "touching-not-merged": 6,
+            "trailing-singleton-dropped": 1,
+            "year-rollover": 1
+          },
+          "false_positives": 0,
+          "wall_time_s": 0.12764916300000095
+        },
+        {
+          "seed": 4,
+          "unique_found": 10,
+          "known": 10,
+          "coverage": 1.0,
+          "findings": 10,
+          "total_executions": 2500,
+          "executions_to_first_find": {
+            "century-leap": 8,
+            "empty-field-dropped": 1,
+            "escaped-quote": 5,
+            "get-no-promote": 1,
+            "long-run-truncated": 1,
+            "nested-shrinks-end": 12,
+            "put-update-stale": 14,
+            "touching-not-merged": 1,
+            "trailing-singleton-dropped": 26,
+            "year-rollover": 5
+          },
+          "false_positives": 0,
+          "wall_time_s": 0.1061607899999899
+        },
+        {
+          "seed": 5,
+          "unique_found": 10,
+          "known": 10,
+          "coverage": 1.0,
+          "findings": 10,
+          "total_executions": 2500,
+          "executions_to_first_find": {
+            "century-leap": 4,
+            "empty-field-dropped": 24,
+            "escaped-quote": 1,
+            "get-no-promote": 44,
+            "long-run-truncated": 18,
+            "nested-shrinks-end": 8,
+            "put-update-stale": 13,
+            "touching-not-merged": 1,
+            "trailing-singleton-dropped": 2,
+            "year-rollover": 11
+          },
+          "false_positives": 0,
+          "wall_time_s": 0.12871426100002736
+        }
+      ]
+    },
+    "random": {
+      "runs": 5,
+      "mean_unique_found": 10.0,
+      "mean_known": 10.0,
+      "mean_coverage": 1.0,
+      "mean_findings": 10.0,
+      "mean_total_executions": 2500.0,
+      "mean_executions_to_first_find": 30.18,
+      "executions_to_first_find_by_signature": {
+        "century-leap": 30.6,
+        "empty-field-dropped": 6.2,
+        "escaped-quote": 2.8,
+        "get-no-promote": 225.6,
+        "long-run-truncated": 1.8,
+        "nested-shrinks-end": 2.0,
+        "put-update-stale": 6.6,
+        "touching-not-merged": 6.2,
+        "trailing-singleton-dropped": 16.4,
+        "year-rollover": 3.6
+      },
+      "false_positives": 0,
+      "mean_wall_time_s": 0.13123869680000552,
+      "total_wall_time_s": 0.6561934840000276,
+      "per_seed": [
+        {
+          "seed": 1,
+          "unique_found": 10,
+          "known": 10,
+          "coverage": 1.0,
+          "findings": 10,
+          "total_executions": 2500,
+          "executions_to_first_find": {
+            "century-leap": 27,
+            "empty-field-dropped": 4,
+            "escaped-quote": 8,
+            "get-no-promote": 121,
+            "long-run-truncated": 2,
+            "nested-shrinks-end": 1,
+            "put-update-stale": 1,
+            "touching-not-merged": 7,
+            "trailing-singleton-dropped": 3,
+            "year-rollover": 1
+          },
+          "false_positives": 0,
+          "wall_time_s": 0.16167906700002277
+        },
+        {
+          "seed": 2,
+          "unique_found": 10,
+          "known": 10,
+          "coverage": 1.0,
+          "findings": 10,
+          "total_executions": 2500,
+          "executions_to_first_find": {
+            "century-leap": 30,
+            "empty-field-dropped": 6,
+            "escaped-quote": 1,
+            "get-no-promote": 127,
+            "long-run-truncated": 1,
+            "nested-shrinks-end": 2,
+            "put-update-stale": 25,
+            "touching-not-merged": 9,
+            "trailing-singleton-dropped": 15,
+            "year-rollover": 5
+          },
+          "false_positives": 0,
+          "wall_time_s": 0.17304702900003122
+        },
+        {
+          "seed": 3,
+          "unique_found": 10,
+          "known": 10,
+          "coverage": 1.0,
+          "findings": 10,
+          "total_executions": 2500,
+          "executions_to_first_find": {
+            "century-leap": 48,
+            "empty-field-dropped": 5,
+            "escaped-quote": 3,
+            "get-no-promote": 142,
+            "long-run-truncated": 1,
+            "nested-shrinks-end": 1,
+            "put-update-stale": 3,
+            "touching-not-merged": 7,
+            "trailing-singleton-dropped": 42,
+            "year-rollover": 6
+          },
+          "false_positives": 0,
+          "wall_time_s": 0.11390453600000683
+        },
+        {
+          "seed": 4,
+          "unique_found": 10,
+          "known": 10,
+          "coverage": 1.0,
+          "findings": 10,
+          "total_executions": 2500,
+          "executions_to_first_find": {
+            "century-leap": 20,
+            "empty-field-dropped": 5,
+            "escaped-quote": 1,
+            "get-no-promote": 318,
+            "long-run-truncated": 4,
+            "nested-shrinks-end": 1,
+            "put-update-stale": 2,
+            "touching-not-merged": 5,
+            "trailing-singleton-dropped": 16,
+            "year-rollover": 5
+          },
+          "false_positives": 0,
+          "wall_time_s": 0.10539817599999424
+        },
+        {
+          "seed": 5,
+          "unique_found": 10,
+          "known": 10,
+          "coverage": 1.0,
+          "findings": 10,
+          "total_executions": 2500,
+          "executions_to_first_find": {
+            "century-leap": 28,
+            "empty-field-dropped": 11,
+            "escaped-quote": 1,
+            "get-no-promote": 420,
+            "long-run-truncated": 1,
+            "nested-shrinks-end": 5,
+            "put-update-stale": 2,
+            "touching-not-merged": 3,
+            "trailing-singleton-dropped": 6,
+            "year-rollover": 1
+          },
+          "false_positives": 0,
+          "wall_time_s": 0.10216467599997259
+        }
+      ]
+    },
+    "swarm": {
+      "runs": 5,
+      "mean_unique_found": 10.0,
+      "mean_known": 10.0,
+      "mean_coverage": 1.0,
+      "mean_findings": 30.0,
+      "mean_total_executions": 7500.0,
+      "mean_executions_to_first_find": 2.14,
+      "executions_to_first_find_by_signature": {
+        "century-leap": 2.0,
+        "empty-field-dropped": 2.2,
+        "escaped-quote": 1.4,
+        "get-no-promote": 1.8,
+        "long-run-truncated": 2.8,
+        "nested-shrinks-end": 3.4,
+        "put-update-stale": 2.2,
+        "touching-not-merged": 1.0,
+        "trailing-singleton-dropped": 2.0,
+        "year-rollover": 2.6
+      },
+      "false_positives": 0,
+      "mean_wall_time_s": 0.3697408666000001,
+      "total_wall_time_s": 1.8487043330000006,
+      "per_seed": [
+        {
+          "seed": 1,
+          "unique_found": 10,
+          "known": 10,
+          "coverage": 1.0,
+          "findings": 30,
+          "total_executions": 7500,
+          "executions_to_first_find": {
+            "century-leap": 2,
+            "empty-field-dropped": 3,
+            "escaped-quote": 1,
+            "get-no-promote": 2,
+            "long-run-truncated": 4,
+            "nested-shrinks-end": 4,
+            "put-update-stale": 1,
+            "touching-not-merged": 1,
+            "trailing-singleton-dropped": 1,
+            "year-rollover": 1
+          },
+          "false_positives": 0,
+          "wall_time_s": 0.43555787400003965
+        },
+        {
+          "seed": 2,
+          "unique_found": 10,
+          "known": 10,
+          "coverage": 1.0,
+          "findings": 30,
+          "total_executions": 7500,
+          "executions_to_first_find": {
+            "century-leap": 2,
+            "empty-field-dropped": 2,
+            "escaped-quote": 1,
+            "get-no-promote": 2,
+            "long-run-truncated": 1,
+            "nested-shrinks-end": 1,
+            "put-update-stale": 2,
+            "touching-not-merged": 1,
+            "trailing-singleton-dropped": 3,
+            "year-rollover": 4
+          },
+          "false_positives": 0,
+          "wall_time_s": 0.373824103000004
+        },
+        {
+          "seed": 3,
+          "unique_found": 10,
+          "known": 10,
+          "coverage": 1.0,
+          "findings": 30,
+          "total_executions": 7500,
+          "executions_to_first_find": {
+            "century-leap": 2,
+            "empty-field-dropped": 2,
+            "escaped-quote": 3,
+            "get-no-promote": 2,
+            "long-run-truncated": 5,
+            "nested-shrinks-end": 4,
+            "put-update-stale": 3,
+            "touching-not-merged": 1,
+            "trailing-singleton-dropped": 1,
+            "year-rollover": 1
+          },
+          "false_positives": 0,
+          "wall_time_s": 0.33522371300000486
+        },
+        {
+          "seed": 4,
+          "unique_found": 10,
+          "known": 10,
+          "coverage": 1.0,
+          "findings": 30,
+          "total_executions": 7500,
+          "executions_to_first_find": {
+            "century-leap": 2,
+            "empty-field-dropped": 1,
+            "escaped-quote": 1,
+            "get-no-promote": 1,
+            "long-run-truncated": 1,
+            "nested-shrinks-end": 5,
+            "put-update-stale": 3,
+            "touching-not-merged": 1,
+            "trailing-singleton-dropped": 3,
+            "year-rollover": 3
+          },
+          "false_positives": 0,
+          "wall_time_s": 0.35340811999998323
+        },
+        {
+          "seed": 5,
+          "unique_found": 10,
+          "known": 10,
+          "coverage": 1.0,
+          "findings": 30,
+          "total_executions": 7500,
+          "executions_to_first_find": {
+            "century-leap": 2,
+            "empty-field-dropped": 3,
+            "escaped-quote": 1,
+            "get-no-promote": 2,
+            "long-run-truncated": 3,
+            "nested-shrinks-end": 3,
+            "put-update-stale": 2,
+            "touching-not-merged": 1,
+            "trailing-singleton-dropped": 2,
+            "year-rollover": 4
+          },
+          "false_positives": 0,
+          "wall_time_s": 0.35069052299996883
+        }
+      ]
+    }
+  }
+}
